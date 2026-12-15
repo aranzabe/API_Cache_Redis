@@ -86,7 +86,7 @@ const controlador = {
     },
 
 
-    usuariosPut : async (req, res) => {
+    usuariosPut : async (req, res, redisClient) => {
         const { nombre, edad, tfno } = req.body;
 
         try {
@@ -108,8 +108,7 @@ const controlador = {
         }
     },
 
-    
-    usuariosDelete : async (req, res) => {
+    usuariosDelete : async (req, res, redisClient) => {
 
         try {
             const usuarioEliminado = await UserModel.deleteOne({id:req.params.id});
