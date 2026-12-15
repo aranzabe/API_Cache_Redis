@@ -93,7 +93,10 @@ const controlador = {
             //const usuarioActualizado = await UserModel.updateOne({id : req.params.id}, { nombre, edad, tfno });
             const usuarioActualizado = await UserModel.findOneAndUpdate({id : req.params.id}, req.body, { new: true }); //{ new: true }   <-- Devuelve el documento actualizado
             if (usuarioActualizado) {
-                console.log('Usuario actualizado correctamente!');
+                console.log('🔵 Usuario actualizado correctamente!');
+
+                // Limpiar caché de usuarios para que el próximo GET tire de BD.
+                await redisClient.del("usuarios");  
                 res.status(200).json(usuarioActualizado);
             } else {
                 console.log('Usuario no encontrado!');
@@ -111,7 +114,10 @@ const controlador = {
         try {
             const usuarioEliminado = await UserModel.deleteOne({id:req.params.id});
             if (usuarioEliminado.deletedCount > 0) {
-                console.log('Usuario eliminado correctamente!');
+                console.log('🔵 Usuario eliminado correctamente!');
+
+                // Limpiar caché de usuarios para que el próximo GET tire de BD.
+                await redisClient.del("usuarios");  
                 res.status(200).json(usuarioEliminado);
             } else {
                 console.log('Usuario no encontrado!');
